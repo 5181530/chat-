@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPartes Pro - Refacciones Automotrices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filters {
+            padding: 20px 30px;
+            background: #fff;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 8px;
+        }
+
+        .product-code {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .product-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e7f3ff;
+            color: #0056b3;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #28a745;
+            margin: 10px 0;
+        }
+
+        .product-stock {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+
+        .stock-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .stock-high {
+            background: #28a745;
+        }
+
+        .stock-medium {
+            background: #ffc107;
+        }
+
+        .stock-low {
+            background: #dc3545;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cart-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #dc3545;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1.2em;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #212529;
+            border: 1px solid #e9ecef;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .chatbot-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 120px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                height: 500px;
+                right: 20px;
+                bottom: 110px;
+            }
+
+            .chat-toggle {
+                right: 110px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 10px;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 AutoPartes Pro</h1>
+            <p>Tu tienda de refacciones automotrices de confianza</p>
+        </header>
+
+        <div class="search-bar">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar refacciones por nombre, código o marca...">
+                <select id="categoryFilter">
+                    <option value="">Todas las categorías</option>
+                    <option value="Motor">Motor</option>
+                    <option value="Frenos">Frenos</option>
+                    <option value="Suspensión">Suspensión</option>
+                    <option value="Transmisión">Transmisión</option>
+                    <option value="Eléctrico">Eléctrico</option>
+                    <option value="Filtros">Filtros</option>
+                    <option value="Aceites">Aceites</option>
+                    <option value="Carrocería">Carrocería</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Marca:</label>
+                <select id="brandFilter">
+                    <option value="">Todas</option>
+                    <option value="Bosch">Bosch</option>
+                    <option value="NGK">NGK</option>
+                    <option value="Brembo">Brembo</option>
+                    <option value="Monroe">Monroe</option>
+                    <option value="Castrol">Castrol</option>
+                    <option value="Denso">Denso</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Ordenar:</label>
+                <select id="sortFilter">
+                    <option value="name">Nombre</option>
+                    <option value="price-asc">Precio: Menor a Mayor</option>
+                    <option value="price-desc">Precio: Mayor a Menor</option>
+                    <option value="stock">Disponibilidad</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="chat-toggle" onclick="toggleChat()">💬</div>
+    
+    <div class="cart-icon" onclick="showCart()">
+        🛒
+        <div class="cart-badge" id="cartBadge">0</div>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>Asistente Virtual</h3>
+            <button class="close-chat" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    ¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy? Puedo ayudarte a encontrar refacciones, verificar precios o responder tus dudas.
+                </div>
+            </div>
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." onkeypress="handleChatKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {id: 1, name: "Balatas Delanteras", code: "BRK-001", category: "Frenos", brand: "Brembo", price: 850, stock: 25, icon: "🔴"},
+            {id: 2, name: "Filtro de Aceite", code: "FLT-002", category: "Filtros", brand: "Bosch", price: 120, stock: 50, icon: "🔵"},
+            {id: 3, name: "Bujías de Platino", code: "ELC-003", category: "Eléctrico", brand: "NGK", price: 280, stock: 35, icon: "⚡"},
+            {id: 4, name: "Amortiguadores Traseros", code: "SUS-004", category: "Suspensión", brand: "Monroe", price: 1850, stock: 12, icon: "🔧"},
+            {id: 5, name: "Aceite Sintético 5W-30", code: "OIL-005", category: "Aceites", brand: "Castrol", price: 450, stock: 40, icon: "🛢️"},
+            {id: 6, name: "Disco de Freno", code: "BRK-006", category: "Frenos", brand: "Brembo", price: 650, stock: 18, icon: "⭕"},
+            {id: 7, name: "Filtro de Aire", code: "FLT-007", category: "Filtros", brand: "Bosch", price: 180, stock: 45, icon: "💨"},
+            {id: 8, name: "Bomba de Agua", code: "MTR-008", category: "Motor", brand: "Denso", price: 980, stock: 8, icon: "💧"},
+            {id: 9, name: "Alternador", code: "ELC-009", category: "Eléctrico", brand: "Bosch", price: 2850, stock: 6, icon: "🔋"},
+            {id: 10, name: "Kit de Embrague", code: "TRN-010", category: "Transmisión", brand: "Bosch", price: 3200, stock: 5, icon: "⚙️"},
+            {id: 11, name: "Radiador", code: "MTR-011", category: "Motor", brand: "Denso", price: 2100, stock: 10, icon: "🌡️"},
+            {id: 12, name: "Espejo Retrovisor", code: "CAR-012", category: "Carrocería", brand: "Bosch", price: 450, stock: 22, icon: "🪞"},
+            {id: 13, name: "Faros LED", code: "ELC-013", category: "Eléctrico", brand: "Bosch", price: 1200, stock: 15, icon: "💡"},
+            {id: 14, name: "Termostato", code: "MTR-014", category: "Motor", brand: "Denso", price: 320, stock: 30, icon: "🌡️"},
+            {id: 15, name: "Filtro de Combustible", code: "FLT-015", category: "Filtros", brand: "Bosch", price: 150, stock: 38, icon: "⛽"},
+            {id: 16, name: "Batería 12V", code: "ELC-016", category: "Eléctrico", brand: "Bosch", price: 1850, stock: 14, icon: "🔋"},
+            {id: 17, name: "Pastillas de Freno", code: "BRK-017", category: "Frenos", brand: "Brembo", price: 550, stock: 28, icon: "🛑"},
+            {id: 18, name: "Sensor de Oxígeno", code: "ELC-018", category: "Eléctrico", brand: "NGK", price: 980, stock: 11, icon: "📡"},
+            {id: 19, name: "Correa de Distribución", code: "MTR-019", category: "Motor", brand: "Bosch", price: 420, stock: 20, icon: "🔗"},
+            {id: 20, name: "Bomba de Gasolina", code: "MTR-020", category: "Motor", brand: "Denso", price: 1650, stock: 9, icon: "⛽"}
+        ];
+
+        let cart = [];
+        let filteredProducts = [...products];
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const stockClass = product.stock > 20 ? 'stock-high' : product.stock > 10 ? 'stock-medium' : 'stock-low';
+                const stockText = product.stock > 20 ? 'En stock' : product.stock > 10 ? 'Stock limitado' : 'Pocas unidades';
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">${product.icon}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-code">Código: ${product.code}</div>
+                    <span class="product-category">${product.category}</span>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                    <div class="product-stock">
+                        <span class="stock-indicator ${stockClass}"></span>
+                        ${stockText} (${product.stock} unidades)
+                    </div>
+                    <div style="font-size: 0.85em; color: #6c757d; margin: 5px 0;">Marca: ${product.brand}</div>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">Agregar al Carrito</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const brand = document.getElementById('brandFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            filteredProducts = products.filter(p => {
+                const matchSearch = p.name.toLowerCase().includes(search) || 
+                                  p.code.toLowerCase().includes(search) || 
+                                  p.brand.toLowerCase().includes(search);
+                const matchCategory = !category || p.category === category;
+                const matchBrand = !brand || p.brand === brand;
+                return matchSearch && matchCategory && matchBrand;
+            });
+
+            if (sort === 'price-asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sort === 'price-desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sort === 'stock') {
+                filteredProducts.sort((a, b) => b.stock - a.stock);
+            } else {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderProducts();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartBadge();
+            alert(`${product.name} agregado al carrito`);
+        }
+
+        function updateCartBadge() {
+            document.getElementById('cartBadge').textContent = cart.length;
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                alert('El carrito está vacío');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const items = cart.map(item => `${item.name} - $${item.price}`).join('\n');
+            alert(`Carrito de Compras:\n\n${items}\n\nTotal: $${total.toFixed(2)}`);
+        }
+
+        function toggleChat() {
+            const chatbot = document.getElementById('chatbotContainer');
+            chatbot.classList.toggle('active');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            addMessageToChat(message, 'user');
+            input.value = '';
+
+            const typingIndicator = document.getElementById('typingIndicator');
+            typingIndicator.classList.add('active');
+
+            try {
+                const response = await fetch('http://localhost:5678/webhook-test/chatbot', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        timestamp: new Date().toISOString(),
+                        products: products
+                    })
+                });
+
+                const data = await response.json();
+                typingIndicator.classList.remove('active');
+                
+                const botMessage = data.response || data.message || 'Lo siento, no pude procesar tu solicitud.';
+                addMessageToChat(botMessage, 'bot');
+                
+            } catch (error) {
+                typingIndicator.classList.remove('active');
+                addMessageToChat('Lo siento, estoy teniendo problemas de conexión. Por favor, intenta más tarde o contacta directamente a nuestro equipo.', 'bot');
+                console.error('Error:', error);
+            }
+        }
+
+        function addMessageToChat(message, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${message}</div>`;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterProducts);
+        document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+        document.getElementById('brandFilter').addEventListener('change', filterProducts);
+        document.getElementById('sortFilter').addEventListener('change', filterProducts);
+
+        renderProducts();
+    </script>
+</body>
+</html>
